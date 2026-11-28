@@ -5,6 +5,10 @@
   "outputDirectory": "frontend/dist/attendance-ui/browser",
   "rewrites": [
     {
+      "source": "/api/v1/:path*",
+      "destination": "/api/proxy?path=:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
