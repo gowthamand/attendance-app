@@ -12,7 +12,8 @@ const hopByHopHeaders = new Set([
 ]);
 
 function apiBaseUrl() {
-  return process.env.RAILS_API_BASE_URL || process.env.API_BASE_URL;
+  const value = (process.env.RAILS_API_BASE_URL || process.env.API_BASE_URL || '').trim();
+  return value.replace(/^(RAILS_API_BASE_URL|API_BASE_URL)\s*=\s*/, '').trim().replace(/^['"]|['"]$/g, '');
 }
 
 function targetUrl(req) {
@@ -22,7 +23,20 @@ function targetUrl(req) {
   }
 
   const path = Array.isArray(req.query.path) ? req.query.path.join('/') : req.query.path || '';
-  const url = new URL(`${baseUrl.replace(/\/$/, '')}/${path}`);
+  let base;
+  let url;
+  try {
+    base = new URL(baseUrl);
+    url = new URL(`${baseUrl.replace(/\/$/, '')}/${path}`);
+  } catch {
+    return { error: 'RAILS_API_BASE_URL must be an absolute URL' };
+  }
+  if (base.hostname.toLowerCase() === 'your-rails-backend-domain') {
+    return { error: 'RAILS_API_BASE_URL must be set to your deployed Rails backend URL' };
+  }
+  if (base.host === req.headers.host) {
+    return { error: 'RAILS_API_BASE_URL must point to the Rails backend, not this Vercel frontend' };
+  }
 
   Object.entries(req.query).forEach(([key, value]) => {
     if (key === 'path') {
@@ -33,7 +47,7 @@ function targetUrl(req) {
     values.forEach(item => url.searchParams.append(key, item));
   });
 
-  return url;
+  return { url };
 }
 
 function requestHeaders(req) {
@@ -55,15 +69,19 @@ function readBody(req) {
 }
 
 export default async function handler(req, res) {
-  const url = targetUrl(req);
-  if (!url) {
+  const target = targetUrl(req);
+  if (!target) {
     res.status(500).json({ error: 'RAILS_API_BASE_URL is not configured' });
+    return;
+  }
+  if (target.error) {
+    res.status(500).json({ error: target.error });
     return;
   }
 
   try {
     const body = ['GET', 'HEAD'].includes(req.method) ? undefined : await readBody(req);
-    const response = await fetch(url, {
+    const response = await fetch(target.url, {
       method: req.method,
       headers: requestHeaders(req),
       body
