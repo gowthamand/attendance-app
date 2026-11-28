@@ -1,80 +1,99 @@
-# Attendance Tracking Application
+# <a href="https://github.com/gowthamand/attendance-app">Attendance App - Rails, Angular, Redis</a>
 
-Rails API backend with Redis persistence and an Angular Material UI for managing employees and daily attendance records.
+[![Rails](https://img.shields.io/badge/Rails-6.1-CC0000.svg)](#)
+[![Angular](https://img.shields.io/badge/Angular-18-DD0031.svg)](#)
+[![Redis](https://img.shields.io/badge/Redis-Upstash-DC382D.svg)](#)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED.svg)](#)
+[![Vercel](https://img.shields.io/badge/Vercel-ready-000000.svg)](#)
 
-## Project structure
+<a href="https://github.com/gowthamand/attendance-app"><b>GitHub Repository</b></a>
 
-- `backend` - Ruby on Rails API using Upstash Redis for persistence
-- `frontend` - Angular standalone application
+## Key Features
 
-## Prerequisites
+- Register-free seeded login with demo users
+- Login / Logout with signed bearer token sessions
+- Redis-backed active session storage and logout revocation
+- Dashboard with summary cards and breadcrumbs
+- Employees CRUD
+- Attendance entry and attendance records view
+- Daily attendance summary
+- Leave request creation and list view
+- Users, Roles, and Permissions administration
+- Role-based route protection for admin pages
+- Data stored in **Redis** (Upstash), no SQLite or MySQL needed
+- Angular Material UI
+- Docker backend setup
+- Vercel frontend deployment setup
 
-- Ruby 2.6.10
-- Bundler
-- Node.js and npm
+## Tech Stack
 
-## Backend setup (Docker)
+| Layer | Technology |
+|---|---|
+| Frontend | Angular 18, Angular Material |
+| Backend | Ruby on Rails 6.1 API |
+| Language | Ruby 2.6.10, TypeScript |
+| Database | Redis ([Upstash](https://upstash.com)) via REST API |
+| Authentication | Signed Rails bearer tokens with Redis session revocation |
+| Local runtime | Docker Compose for Rails backend, npm for Angular frontend |
+| Deployment | Vercel config for frontend |
 
-Create `.env` from `.env.example` and set the Upstash Redis values before starting Docker.
+## Data Model (Redis)
+
+Application data is stored in Redis as one JSON document, with separate Redis keys for active API sessions.
+
+| Key | Type | Description |
+|---|---|---|
+| `attendance:data:v1` | string JSON | Stores users, roles, permissions, employees, attendance records, leave requests, and id counters |
+| `attendance:session:{sha256(token)}` | string with TTL | Active API session lookup for logout revocation |
+
+Inside `attendance:data:v1`:
+
+| Collection | Description |
+|---|---|
+| `users` | Application users with password digests, role id, and active status |
+| `roles` | Role records with permission ids |
+| `permissions` | Permission records for resources and actions |
+| `employees` | Employee master data |
+| `attendance_records` | Daily employee attendance records |
+| `leave_requests` | Leave requests created by logged-in users |
+| `meta` | Next id counters for each collection |
+
+## Configuration
+
+Settings come from environment variables. Never commit real Redis credentials.
+
+| Variable | Required | Default |
+|---|---|---|
+| `UPSTASH_REDIS_REST_URL` | yes | none |
+| `UPSTASH_REDIS_REST_TOKEN` | yes | none |
+| `FRONTEND_ORIGIN` | no | `http://localhost:4200` |
+| `RAILS_ENV` | no | `development` |
+
+Frontend production API URL is configured in:
 
 ```bash
-docker compose up -d --build
-docker compose logs -f backend
+frontend/src/environments/environment.prod.ts
 ```
 
-The container initializes Redis seed data on startup, then serves the API on port `3000`. The `backend` directory is mounted into the container, so code changes are picked up without rebuilding.
+Update `apiBaseUrl` before deploying the Angular app.
 
-On networks that intercept HTTPS, put the corporate root CA (PEM, `.crt` extension) in `backend/certs/` before building. Example on macOS:
+## Run Locally (Docker + Angular)
 
 ```bash
-security find-certificate -c "<Root CA name>" -p /Library/Keychains/System.keychain > backend/certs/corporate-root-ca.crt
+git clone git@github.com:gowthamand/attendance-app.git
+cd attendance-app
+
+cp .env.example .env        # then set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN
+docker compose up --build
 ```
 
-Stop with `docker compose down`.
-
-## Backend setup (local Ruby)
+The Rails API runs on:
 
 ```bash
-cd backend
-bundle install
-UPSTASH_REDIS_REST_URL=your-upstash-rest-url UPSTASH_REDIS_REST_TOKEN=your-upstash-rest-token bundle exec rails runner "RedisDataStore.bootstrap!"
-UPSTASH_REDIS_REST_URL=your-upstash-rest-url UPSTASH_REDIS_REST_TOKEN=your-upstash-rest-token bundle exec rails server -p 3000
+http://localhost:3000/api/v1
 ```
 
-API base URL: `http://localhost:3000/api/v1`
-
-Every endpoint except `POST /api/v1/login` requires an `Authorization: Bearer <token>` header. Tokens are signed by Rails and expire after 12 hours.
-
-## Redis session storage
-
-The backend uses Upstash Redis for application data and active API sessions. Set these environment variables before starting the backend:
-
-```bash
-UPSTASH_REDIS_REST_URL=your-upstash-rest-url
-UPSTASH_REDIS_REST_TOKEN=your-upstash-rest-token
-```
-
-The Redis variables are required because employees, attendance records, users, roles, permissions, leave requests, and active sessions are stored in Redis.
-
-Endpoints:
-
-- `POST /api/v1/login` - returns `{ token, expires_at, user }`
-- `GET /api/v1/session` - returns the user for the current token
-- `GET /api/v1/employees`
-- `POST /api/v1/employees`
-- `GET /api/v1/users`
-- `POST /api/v1/users`
-- `GET /api/v1/roles`
-- `POST /api/v1/roles`
-- `GET /api/v1/permissions`
-- `POST /api/v1/permissions`
-- `GET /api/v1/leave_requests`
-- `POST /api/v1/leave_requests`
-- `GET /api/v1/attendance_records?work_date=YYYY-MM-DD`
-- `POST /api/v1/attendance_records`
-- `GET /api/v1/attendance_records/summary?work_date=YYYY-MM-DD`
-
-## Frontend setup
+Start the Angular UI:
 
 ```bash
 cd frontend
@@ -82,28 +101,87 @@ npm install
 npm start
 ```
 
-Angular UI URL: `http://localhost:4200`
+Open:
 
-## Vercel frontend deployment
+```bash
+http://localhost:4200
+```
 
-The repository includes `vercel.json` for deploying the Angular frontend from the `frontend` folder. Before deploying, update `frontend/src/environments/environment.prod.ts` so `apiBaseUrl` points to your deployed Rails API URL.
+Demo login:
+
+```bash
+admin@example.com / password123
+```
+
+Optional: re-initialize Redis seed data:
+
+```bash
+docker compose exec backend bundle exec rails runner "RedisDataStore.bootstrap!"
+```
+
+## Vercel Frontend Deployment
+
+The repository includes `vercel.json` for deploying the Angular frontend.
 
 Vercel settings:
 
-- Build command: `cd frontend && npm install && npm run build`
-- Output directory: `frontend/dist/attendance-ui/browser`
-- SPA routes are rewritten to `index.html`
+| Setting | Value |
+|---|---|
+| Build command | `cd frontend && npm install && npm run build` |
+| Output directory | `frontend/dist/attendance-ui/browser` |
+| SPA routing | Rewrites all paths to `index.html` |
 
-Demo login: `admin@example.com` / `password123`
+Before deploying, set the production API URL in:
 
-Only users with the `Admin` role can create, update, and delete users, roles, and permissions. Each dashboard function is loaded through its own protected Angular child route under `/dashboard`.
+```bash
+frontend/src/environments/environment.prod.ts
+```
 
-## Usage
+## API Endpoints
 
-1. Start the Rails API on port `3000`.
-2. Start Angular on port `4200`.
-3. Use the sidebar routes for Dashboard, Attendance, Attendance Records, Leave Requests, Employees, Users, Roles, and Permissions.
-4. Add employees from the Employees administration route.
-5. Submit leave requests from the sidebar menu.
-6. Select a work date and add attendance records from the Attendance workspace route.
-7. View daily summary cards, leave requests, permissions, users, roles, and attendance records from their separate routes.
+Every endpoint except login requires:
+
+```bash
+Authorization: Bearer <token>
+```
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/v1/login` | Login and receive token |
+| `GET` | `/api/v1/session` | Current logged-in user |
+| `DELETE` | `/api/v1/session` | Logout and revoke Redis session |
+| `GET` | `/api/v1/employees` | List employees |
+| `POST` | `/api/v1/employees` | Create employee |
+| `GET` | `/api/v1/attendance_records` | List attendance records |
+| `POST` | `/api/v1/attendance_records` | Create attendance record |
+| `GET` | `/api/v1/attendance_records/summary` | Daily attendance summary |
+| `GET` | `/api/v1/leave_requests` | List leave requests |
+| `POST` | `/api/v1/leave_requests` | Create leave request |
+| `GET` | `/api/v1/users` | List users |
+| `POST` | `/api/v1/users` | Create user |
+| `GET` | `/api/v1/roles` | List roles |
+| `POST` | `/api/v1/roles` | Create role |
+| `GET` | `/api/v1/permissions` | List permissions |
+| `POST` | `/api/v1/permissions` | Create permission |
+
+## Project Structure
+
+```text
+backend/app/services/upstash_redis.rb       Upstash Redis REST client
+backend/app/services/redis_data_store.rb    Redis persistence, seed data, validation
+backend/app/controllers/api/v1/             Rails API controllers
+backend/bin/docker-entrypoint               Docker startup and Redis bootstrap
+frontend/src/app/                           Angular application modules and routes
+frontend/src/environments/                  Local and production API configuration
+frontend/src/app/shared/crud-page.css       Shared page styling
+vercel.json                                 Vercel frontend deployment config
+docker-compose.yml                          Local backend Docker setup
+```
+
+## Screenshots
+
+Add screenshots under `screenshots/` after deployment.
+
+## Star and Fork
+
+If this project helps you, give it a star and fork it.
