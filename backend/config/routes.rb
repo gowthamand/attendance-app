@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "up", to: proc { [200, { "Content-Type" => "application/json" }, ['{"status":"ok"}']] }
+
   namespace :api do
     namespace :v1 do
       post "login", to: "sessions#create"

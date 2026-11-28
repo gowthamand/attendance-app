@@ -119,9 +119,31 @@ Optional: re-initialize Redis seed data:
 docker compose exec backend bundle exec rails runner "RedisDataStore.bootstrap!"
 ```
 
+## Render Backend Deployment
+
+The repository includes `render.yaml` for deploying the Rails API as a Docker web service on Render.
+
+Render setup:
+
+1. Create a new Render Blueprint from this repository.
+2. Set these environment variables on the `attendance-api` service:
+
+| Variable | Value |
+|---|---|
+| `RAILS_ENV` | `production` |
+| `FRONTEND_ORIGIN` | `https://attendance-app-alpha-smoky.vercel.app` |
+| `UPSTASH_REDIS_REST_URL` | your Upstash REST URL |
+| `UPSTASH_REDIS_REST_TOKEN` | your Upstash REST token |
+
+After Render deploys, your backend API base URL will be:
+
+```bash
+https://<render-service-name>.onrender.com/api/v1
+```
+
 ## Vercel Frontend Deployment
 
-The repository includes `vercel.json` for deploying the Angular frontend.
+The repository includes `vercel.json` for deploying the Angular frontend and proxying `/api/v1/*` requests to the Rails backend.
 
 Vercel settings:
 
@@ -129,13 +151,16 @@ Vercel settings:
 |---|---|
 | Build command | `cd frontend && npm install && npm run build` |
 | Output directory | `frontend/dist/attendance-ui/browser` |
-| SPA routing | Rewrites all paths to `index.html` |
+| SPA routing | Rewrites all app paths to `index.html` |
+| API proxy | Rewrites `/api/v1/*` to `api/proxy.js` |
 
-Before deploying, set the production API URL in:
+Set this Vercel environment variable after the Render backend is deployed:
 
-```bash
-frontend/src/environments/environment.prod.ts
-```
+| Variable | Value |
+|---|---|
+| `RAILS_API_BASE_URL` | `https://<render-service-name>.onrender.com/api/v1` |
+
+Do not include `RAILS_API_BASE_URL=` inside the value.
 
 ## API Endpoints
 
