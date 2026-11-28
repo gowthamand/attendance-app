@@ -1,0 +1,45 @@
+<section class="alerts" *ngIf="error || success">
+  <mat-card class="message-card error-message" *ngIf="error">
+    <mat-card-content>{{ error }}</mat-card-content>
+  </mat-card>
+  <mat-card class="message-card success-message" *ngIf="success">
+    <mat-card-content>{{ success }}</mat-card-content>
+  </mat-card>
+</section>
+
+<mat-card class="panel-card">
+  <mat-card-header>
+    <mat-card-title>{{ editingRoleId ? 'Edit role' : 'Create role' }}</mat-card-title>
+    <mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="24"></mat-progress-spinner>
+  </mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <form class="form" autocomplete="off" (ngSubmit)="saveRole()">
+      <mat-form-field appearance="outline">
+        <mat-label>Role name</mat-label>
+        <input matInput name="roleName" required placeholder="Admin" [(ngModel)]="roleForm.name">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Permissions</mat-label>
+        <mat-select name="rolePermissionIds" multiple [(ngModel)]="roleForm.permission_ids">
+          <mat-option *ngFor="let permission of permissions" [value]="permission.id">{{ permission.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Description</mat-label>
+        <textarea matInput name="roleDescription" rows="2" [(ngModel)]="roleForm.description"></textarea>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select name="roleActive" required [(ngModel)]="roleForm.active">
+          <mat-option [value]="true">Active</mat-option>
+          <mat-option [value]="false">Inactive</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div class="form-actions">
+        <button mat-flat-button color="primary" type="submit">{{ editingRoleId ? 'Update role' : 'Create role' }}</button>
+        <button mat-stroked-button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

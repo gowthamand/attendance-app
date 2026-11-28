@@ -1,0 +1,62 @@
+<section class="alerts" *ngIf="error || success">
+  <mat-card class="message-card error-message" *ngIf="error">
+    <mat-card-content>{{ error }}</mat-card-content>
+  </mat-card>
+  <mat-card class="message-card success-message" *ngIf="success">
+    <mat-card-content>{{ success }}</mat-card-content>
+  </mat-card>
+</section>
+
+<mat-card class="table-card">
+  <mat-card-header>
+    <mat-card-title>Employees list</mat-card-title>
+    <mat-card-subtitle *ngIf="!loading">{{ employees.length }} employees</mat-card-subtitle>
+    <mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="24"></mat-progress-spinner>
+    <button mat-flat-button color="primary" type="button" (click)="createEmployee()">Create employee</button>
+  </mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <div class="table-wrap" *ngIf="employees.length > 0; else emptyEmployees">
+      <table mat-table [dataSource]="employees" class="records-table">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let employee">{{ fullName(employee) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef>Email</th>
+          <td mat-cell *matCellDef="let employee">{{ employee.email }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="department">
+          <th mat-header-cell *matHeaderCellDef>Department</th>
+          <td mat-cell *matCellDef="let employee">{{ employee.department || '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="position">
+          <th mat-header-cell *matHeaderCellDef>Position</th>
+          <td mat-cell *matCellDef="let employee">{{ employee.position || '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let employee"><span class="active-chip" [class.inactive-chip]="!employee.active">{{ employee.active ? 'Active' : 'Inactive' }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let employee" class="table-actions">
+            <button mat-stroked-button type="button" (click)="editEmployee(employee)">Edit</button>
+            <button mat-stroked-button color="warn" type="button" (click)="deleteEmployee(employee)">Delete</button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="employeeDisplayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: employeeDisplayedColumns;"></tr>
+      </table>
+    </div>
+    <ng-template #emptyEmployees>
+      <div class="empty-state">No employees found.</div>
+    </ng-template>
+  </mat-card-content>
+</mat-card>

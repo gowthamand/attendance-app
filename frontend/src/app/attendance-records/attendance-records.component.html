@@ -1,0 +1,79 @@
+<mat-card class="panel-card">
+  <mat-card-header>
+    <mat-card-title>Attendance records</mat-card-title>
+    <mat-card-subtitle>{{ selectedDate }}</mat-card-subtitle>
+  </mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <form class="form" autocomplete="off" (ngSubmit)="loadAttendanceData()">
+      <div class="field-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Work date</mat-label>
+          <input matInput name="selectedDate" type="date" required [(ngModel)]="selectedDate">
+        </mat-form-field>
+        <button mat-flat-button color="primary" type="submit">Load records</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+<section class="alerts" *ngIf="error">
+  <mat-card class="message-card error-message">
+    <mat-card-content>{{ error }}</mat-card-content>
+  </mat-card>
+</section>
+
+<mat-card class="table-card">
+  <mat-card-header>
+    <mat-card-title>Attendance records</mat-card-title>
+    <mat-card-subtitle *ngIf="!loading">{{ records.length }} records</mat-card-subtitle>
+    <mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="24"></mat-progress-spinner>
+  </mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <div class="table-wrap" *ngIf="records.length > 0; else emptyRecords">
+      <table mat-table [dataSource]="records" class="records-table">
+        <ng-container matColumnDef="employee">
+          <th mat-header-cell *matHeaderCellDef>Employee</th>
+          <td mat-cell *matCellDef="let record">{{ fullName(record.employee) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="department">
+          <th mat-header-cell *matHeaderCellDef>Department</th>
+          <td mat-cell *matCellDef="let record">{{ record.employee?.department || '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let record"><span class="status-chip" [ngClass]="'status-' + record.status">{{ statusLabel(record.status) }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="check_in">
+          <th mat-header-cell *matHeaderCellDef>Check in</th>
+          <td mat-cell *matCellDef="let record">{{ record.check_in ? (record.check_in | date:'shortTime') : '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="check_out">
+          <th mat-header-cell *matHeaderCellDef>Check out</th>
+          <td mat-cell *matCellDef="let record">{{ record.check_out ? (record.check_out | date:'shortTime') : '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="hours_worked">
+          <th mat-header-cell *matHeaderCellDef>Hours</th>
+          <td mat-cell *matCellDef="let record">{{ record.hours_worked || '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="notes">
+          <th mat-header-cell *matHeaderCellDef>Notes</th>
+          <td mat-cell *matCellDef="let record">{{ record.notes || '-' }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+    <ng-template #emptyRecords>
+      <div class="empty-state">No attendance records found for this date.</div>
+    </ng-template>
+  </mat-card-content>
+</mat-card>

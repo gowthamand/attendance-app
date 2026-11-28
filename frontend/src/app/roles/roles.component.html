@@ -1,0 +1,55 @@
+<section class="alerts" *ngIf="error || success">
+  <mat-card class="message-card error-message" *ngIf="error">
+    <mat-card-content>{{ error }}</mat-card-content>
+  </mat-card>
+  <mat-card class="message-card success-message" *ngIf="success">
+    <mat-card-content>{{ success }}</mat-card-content>
+  </mat-card>
+</section>
+
+<mat-card class="table-card">
+  <mat-card-header>
+    <mat-card-title>Roles list</mat-card-title>
+    <mat-card-subtitle *ngIf="!loading">{{ roles.length }} roles</mat-card-subtitle>
+    <mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="24"></mat-progress-spinner>
+    <button mat-flat-button color="primary" type="button" (click)="createRole()">Create role</button>
+  </mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <div class="table-wrap" *ngIf="roles.length > 0; else emptyRoles">
+      <table mat-table [dataSource]="roles" class="records-table">
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef>Role</th>
+          <td mat-cell *matCellDef="let role">
+            <strong>{{ role.name }}</strong>
+            <span class="muted-line">{{ role.description || '-' }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="permissions">
+          <th mat-header-cell *matHeaderCellDef>Permissions</th>
+          <td mat-cell *matCellDef="let role">{{ permissionNames(role) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let role"><span class="active-chip" [class.inactive-chip]="!role.active">{{ role.active ? 'Active' : 'Inactive' }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let role" class="table-actions">
+            <button mat-stroked-button type="button" (click)="editRole(role)">Edit</button>
+            <button mat-stroked-button color="warn" type="button" (click)="deleteRole(role)">Delete</button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="roleDisplayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: roleDisplayedColumns;"></tr>
+      </table>
+    </div>
+    <ng-template #emptyRoles>
+      <div class="empty-state">No roles found.</div>
+    </ng-template>
+  </mat-card-content>
+</mat-card>

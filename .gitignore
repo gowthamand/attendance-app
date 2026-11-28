@@ -1,0 +1,11 @@
+backend/.bundle/
+backend/log/*
+backend/tmp/*
+backend/certs/*.crt
+frontend/.angular/
+frontend/dist/
+frontend/node_modules/
+.DS_Store
+.env
+.idea/
+backend/db/*.sqlite3

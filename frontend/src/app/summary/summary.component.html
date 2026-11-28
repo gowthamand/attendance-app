@@ -1,0 +1,54 @@
+<mat-card class="hero-card">
+  <mat-card-content class="hero-layout">
+    <div>
+      <p class="eyebrow">Attendance Tracker</p>
+      <h1>Dashboard summary</h1>
+      <p class="hero-copy">Track daily attendance status across employees from the Rails API.</p>
+    </div>
+    <div class="date-panel">
+      <mat-form-field appearance="outline" class="date-field">
+        <mat-label>Work date</mat-label>
+        <input matInput name="selectedDate" type="date" [(ngModel)]="selectedDate" (change)="loadSummary()">
+      </mat-form-field>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<section class="alerts" *ngIf="error">
+  <mat-card class="message-card error-message">
+    <mat-card-content>{{ error }}</mat-card-content>
+  </mat-card>
+</section>
+
+<section class="summary-grid" *ngIf="summary">
+  <mat-card class="summary-card">
+    <mat-card-content>
+      <span class="summary-label">Total Employees</span>
+      <strong>{{ summary.total_employees }}</strong>
+    </mat-card-content>
+  </mat-card>
+  <mat-card class="summary-card present">
+    <mat-card-content>
+      <span class="summary-label">Present</span>
+      <strong>{{ summary.present }}</strong>
+    </mat-card-content>
+  </mat-card>
+  <mat-card class="summary-card late">
+    <mat-card-content>
+      <span class="summary-label">Late</span>
+      <strong>{{ summary.late }}</strong>
+    </mat-card-content>
+  </mat-card>
+  <mat-card class="summary-card absent">
+    <mat-card-content>
+      <span class="summary-label">Absent</span>
+      <strong>{{ summary.absent }}</strong>
+    </mat-card-content>
+  </mat-card>
+  <mat-card class="summary-card leave">
+    <mat-card-content>
+      <span class="summary-label">On Leave</span>
+      <strong>{{ summary.on_leave }}</strong>
+    </mat-card-content>
+  </mat-card>
+</section>

@@ -1,0 +1,52 @@
+<section class="alerts" *ngIf="error || success">
+  <mat-card class="message-card error-message" *ngIf="error">
+    <mat-card-content>{{ error }}</mat-card-content>
+  </mat-card>
+  <mat-card class="message-card success-message" *ngIf="success">
+    <mat-card-content>{{ success }}</mat-card-content>
+  </mat-card>
+</section>
+
+<mat-card class="panel-card">
+  <mat-card-header>
+    <mat-card-title>Add attendance</mat-card-title>
+    <mat-card-subtitle>{{ selectedDate }}</mat-card-subtitle>
+  </mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <form class="form" autocomplete="off" (ngSubmit)="createAttendanceRecord()">
+      <mat-form-field appearance="outline">
+        <mat-label>Work date</mat-label>
+        <input matInput name="workDate" type="date" required [(ngModel)]="selectedDate">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Employee</mat-label>
+        <mat-select name="employeeId" required [(ngModel)]="attendanceForm.employee_id">
+          <mat-option [value]="null">Select employee</mat-option>
+          <mat-option *ngFor="let employee of employees" [value]="employee.id">{{ employee.first_name }} {{ employee.last_name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div class="field-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Check in</mat-label>
+          <input matInput name="checkIn" type="datetime-local" [(ngModel)]="attendanceForm.check_in">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Check out</mat-label>
+          <input matInput name="checkOut" type="datetime-local" [(ngModel)]="attendanceForm.check_out">
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select name="status" required [(ngModel)]="attendanceForm.status">
+          <mat-option *ngFor="let status of statuses" [value]="status">{{ statusLabel(status) }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Notes</mat-label>
+        <textarea matInput name="notes" rows="3" [(ngModel)]="attendanceForm.notes"></textarea>
+      </mat-form-field>
+      <button mat-flat-button color="primary" type="submit">Save attendance</button>
+    </form>
+  </mat-card-content>
+</mat-card>

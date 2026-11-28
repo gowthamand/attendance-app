@@ -1,0 +1,62 @@
+<mat-toolbar color="primary" class="topbar">
+  <button mat-icon-button class="menu-toggle" type="button" aria-label="Toggle menu" (click)="sidenav.toggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>Attendance Tracker</span>
+  <span class="toolbar-spacer"></span>
+  <button mat-button class="toolbar-user" type="button" *ngIf="currentUser as user" [matMenuTriggerFor]="userMenu" [attr.aria-label]="'Open user menu for ' + user.full_name">
+    <span class="toolbar-user-name">{{ user.full_name }}</span>
+    <mat-icon class="user-avatar-icon">account_circle</mat-icon>
+  </button>
+  <mat-menu #userMenu="matMenu" class="user-menu">
+    <button mat-menu-item type="button" disabled>
+      <mat-icon>admin_panel_settings</mat-icon>
+      <span>{{ currentUser?.role?.name }}</span>
+    </button>
+    <button mat-menu-item type="button" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+<mat-sidenav-container class="dashboard-shell">
+  <mat-sidenav #sidenav class="sidebar" [mode]="isMobile ? 'over' : 'side'" [opened]="!isMobile">
+    <div class="sidebar-header">
+      <mat-icon class="sidebar-logo">event_available</mat-icon>
+      <div>
+        <div class="sidebar-title">Attendance</div>
+        <div class="sidebar-subtitle" *ngIf="currentUser as user">{{ user.role.name }} workspace</div>
+      </div>
+    </div>
+    <mat-divider></mat-divider>
+    <mat-nav-list>
+      <h3 matSubheader>Workspace</h3>
+      <button mat-list-item class="menu-item" type="button" *ngFor="let item of mainMenuItems" [activated]="activeSection === item.id" (click)="navigate(item, sidenav)">
+        <mat-icon matListItemIcon class="menu-icon">{{ item.icon }}</mat-icon>
+        <span matListItemTitle class="menu-label">{{ item.label }}</span>
+      </button>
+      <ng-container *ngIf="isAdmin">
+        <mat-divider></mat-divider>
+        <h3 matSubheader>Administration</h3>
+        <button mat-list-item class="menu-item" type="button" *ngFor="let item of adminMenuItems" [activated]="activeSection === item.id" (click)="navigate(item, sidenav)">
+          <mat-icon matListItemIcon class="menu-icon">{{ item.icon }}</mat-icon>
+          <span matListItemTitle class="menu-label">{{ item.label }}</span>
+        </button>
+      </ng-container>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ng-container *ngFor="let crumb of breadcrumbs; let last = last">
+          <button *ngIf="crumb.route && !last" mat-button type="button" class="breadcrumb-link" (click)="navigateToBreadcrumb(crumb.route)">{{ crumb.label }}</button>
+          <span *ngIf="!crumb.route || last" class="breadcrumb-current" aria-current="page">{{ crumb.label }}</span>
+          <mat-icon *ngIf="!last" class="breadcrumb-separator">chevron_right</mat-icon>
+        </ng-container>
+      </nav>
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

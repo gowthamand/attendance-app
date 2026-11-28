@@ -1,0 +1,68 @@
+<section class="alerts" *ngIf="error || success">
+  <mat-card class="message-card error-message" *ngIf="error">
+    <mat-card-content>{{ error }}</mat-card-content>
+  </mat-card>
+  <mat-card class="message-card success-message" *ngIf="success">
+    <mat-card-content>{{ success }}</mat-card-content>
+  </mat-card>
+</section>
+
+<mat-card class="panel-card">
+  <mat-card-header>
+    <mat-card-title>{{ editingUserId ? 'Edit user' : 'Create user' }}</mat-card-title>
+    <mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="24"></mat-progress-spinner>
+  </mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <form class="form" autocomplete="off" (ngSubmit)="saveUser()">
+      <div class="field-row">
+        <mat-form-field appearance="outline">
+          <mat-label>First name</mat-label>
+          <input matInput name="userFirstName" required [(ngModel)]="userForm.first_name">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Last name</mat-label>
+          <input matInput name="userLastName" required [(ngModel)]="userForm.last_name">
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput name="userEmail" type="email" required [(ngModel)]="userForm.email">
+      </mat-form-field>
+      <div class="field-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput name="userPassword" type="password" [required]="!editingUserId" [(ngModel)]="userForm.password">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Confirm password</mat-label>
+          <input matInput name="userPasswordConfirmation" type="password" [required]="!editingUserId" [(ngModel)]="userForm.password_confirmation">
+        </mat-form-field>
+      </div>
+      <div class="field-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Phone</mat-label>
+          <input matInput name="phone" [(ngModel)]="userForm.phone">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Role</mat-label>
+          <mat-select name="roleId" required [(ngModel)]="userForm.role_id">
+            <mat-option [value]="null">Select role</mat-option>
+            <mat-option *ngFor="let role of roles" [value]="role.id">{{ role.name }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select name="userActive" required [(ngModel)]="userForm.active">
+          <mat-option [value]="true">Active</mat-option>
+          <mat-option [value]="false">Inactive</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div class="form-actions">
+        <button mat-flat-button color="primary" type="submit">{{ editingUserId ? 'Update user' : 'Create user' }}</button>
+        <button mat-stroked-button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

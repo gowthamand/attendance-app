@@ -1,0 +1,42 @@
+<section class="alerts" *ngIf="error || success">
+  <mat-card class="message-card error-message" *ngIf="error">
+    <mat-card-content>{{ error }}</mat-card-content>
+  </mat-card>
+  <mat-card class="message-card success-message" *ngIf="success">
+    <mat-card-content>{{ success }}</mat-card-content>
+  </mat-card>
+</section>
+
+<mat-card class="panel-card">
+  <mat-card-header>
+    <mat-card-title>{{ editingPermissionId ? 'Edit permission' : 'Create permission' }}</mat-card-title>
+    <mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="24"></mat-progress-spinner>
+  </mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <form class="form" autocomplete="off" (ngSubmit)="savePermission()">
+      <mat-form-field appearance="outline">
+        <mat-label>Permission name</mat-label>
+        <input matInput name="permissionName" required placeholder="attendance.read" [(ngModel)]="permissionForm.name">
+      </mat-form-field>
+      <div class="field-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Resource</mat-label>
+          <input matInput name="resource" required placeholder="attendance" [(ngModel)]="permissionForm.resource">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Action</mat-label>
+          <input matInput name="action" required placeholder="read" [(ngModel)]="permissionForm.action">
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="outline">
+        <mat-label>Description</mat-label>
+        <textarea matInput name="permissionDescription" rows="2" [(ngModel)]="permissionForm.description"></textarea>
+      </mat-form-field>
+      <div class="form-actions">
+        <button mat-flat-button color="primary" type="submit">{{ editingPermissionId ? 'Update permission' : 'Create permission' }}</button>
+        <button mat-stroked-button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
