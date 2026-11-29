@@ -48,13 +48,20 @@ export class AttendanceDataService {
     return this.http.delete<void>(`${this.baseUrl}/employees/${employeeId}`);
   }
 
-  getAttendanceRecords(workDate: string): Observable<AttendanceRecord[]> {
-    const params = new HttpParams().set('work_date', workDate);
+  getAttendanceRecords(workDate: string, employeeId?: number): Observable<AttendanceRecord[]> {
+    let params = new HttpParams().set('work_date', workDate);
+    if (employeeId) {
+      params = params.set('employee_id', employeeId);
+    }
     return this.http.get<AttendanceRecord[]>(`${this.baseUrl}/attendance_records`, { params });
   }
 
-  createAttendanceRecord(attendanceRecord: AttendancePayload): Observable<AttendanceRecord> {
+  createAttendanceRecord(attendanceRecord: Partial<AttendancePayload>): Observable<AttendanceRecord> {
     return this.http.post<AttendanceRecord>(`${this.baseUrl}/attendance_records`, { attendance_record: attendanceRecord });
+  }
+
+  updateAttendanceRecord(attendanceRecordId: number, attendanceRecord: Partial<AttendancePayload>): Observable<AttendanceRecord> {
+    return this.http.patch<AttendanceRecord>(`${this.baseUrl}/attendance_records/${attendanceRecordId}`, { attendance_record: attendanceRecord });
   }
 
   getSummary(workDate: string): Observable<AttendanceSummary> {

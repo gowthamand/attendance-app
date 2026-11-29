@@ -38,6 +38,7 @@ export class DashboardComponent implements OnInit {
 
   readonly mainMenuItems: MenuItem[] = [
     { id: 'summary', label: 'Dashboard', icon: 'dashboard', route: '/dashboard/summary' },
+    { id: 'punch-attendance', label: 'Punch Attendance', icon: 'touch_app', route: '/dashboard/punch-attendance' },
     { id: 'attendance', label: 'Attendance', icon: 'edit_calendar', route: '/dashboard/attendance' },
     { id: 'attendance-records', label: 'Attendance Records', icon: 'fact_check', route: '/dashboard/attendance-records' },
     { id: 'leave-requests', label: 'Leave Requests', icon: 'event_busy', route: '/dashboard/leave-requests' }

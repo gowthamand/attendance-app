@@ -1,0 +1,84 @@
+<mat-card class="hero-card">
+  <mat-card-content class="hero-layout">
+    <div>
+      <p class="eyebrow">Employee Portal</p>
+      <h1>Punch Attendance</h1>
+      <p class="hero-copy">Punch in and punch out for your daily attendance from the portal.</p>
+    </div>
+    <div class="punch-date-panel">
+      <span>Today</span>
+      <strong>{{ today }}</strong>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<section class="alerts" *ngIf="error || success">
+  <mat-card class="message-card error-message" *ngIf="error">
+    <mat-card-content>{{ error }}</mat-card-content>
+  </mat-card>
+  <mat-card class="message-card success-message" *ngIf="success">
+    <mat-card-content>{{ success }}</mat-card-content>
+  </mat-card>
+</section>
+
+<section class="punch-grid">
+  <mat-card class="panel-card punch-card">
+    <mat-card-header>
+      <mat-card-title>{{ employeeName }}</mat-card-title>
+      <mat-card-subtitle>{{ currentUser?.email }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <div class="punch-status" [class.completed]="attendanceRecord?.check_out" [class.active]="attendanceRecord?.check_in && !attendanceRecord?.check_out">
+        <mat-icon>{{ attendanceRecord?.check_out ? 'task_alt' : attendanceRecord?.check_in ? 'schedule' : 'radio_button_unchecked' }}</mat-icon>
+        <div>
+          <span>Status</span>
+          <strong>{{ statusText }}</strong>
+        </div>
+      </div>
+
+      <div class="punch-times">
+        <div>
+          <span>Check in</span>
+          <strong>{{ displayTime(attendanceRecord?.check_in) }}</strong>
+        </div>
+        <div>
+          <span>Check out</span>
+          <strong>{{ displayTime(attendanceRecord?.check_out) }}</strong>
+        </div>
+      </div>
+
+      <div class="punch-actions">
+        <button mat-flat-button color="primary" type="button" [disabled]="!canPunchIn" (click)="punchIn()">
+          {{ saving && canPunchIn ? 'Saving...' : 'Punch In' }}
+        </button>
+        <button mat-stroked-button color="primary" type="button" [disabled]="!canPunchOut" (click)="punchOut()">
+          {{ saving && canPunchOut ? 'Saving...' : 'Punch Out' }}
+        </button>
+        <button mat-stroked-button type="button" [disabled]="loading || saving" (click)="loadTodayAttendance()">Refresh</button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="panel-card punch-help-card">
+    <mat-card-header>
+      <mat-card-title>Daily instructions</mat-card-title>
+      <mat-card-subtitle>Use this once per work day</mat-card-subtitle>
+    </mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <div class="instruction-row">
+        <mat-icon>login</mat-icon>
+        <span>Punch in when you start work.</span>
+      </div>
+      <div class="instruction-row">
+        <mat-icon>logout</mat-icon>
+        <span>Punch out when you finish work.</span>
+      </div>
+      <div class="instruction-row">
+        <mat-icon>verified_user</mat-icon>
+        <span>Your user email must match your employee profile email.</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</section>

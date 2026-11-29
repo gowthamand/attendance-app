@@ -12,6 +12,7 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'summary' },
       { path: 'summary', loadChildren: () => import('./summary/summary.module').then(module => module.SummaryModule) },
+      { path: 'punch-attendance', loadChildren: () => import('./punch-attendance/punch-attendance.module').then(module => module.PunchAttendanceModule) },
       { path: 'attendance', loadChildren: () => import('./attendance/attendance.module').then(module => module.AttendanceModule) },
       { path: 'employees', canActivate: [adminGuard], loadChildren: () => import('./employees/employees.module').then(module => module.EmployeesModule) },
       { path: 'employee-attendance', redirectTo: 'employees' },

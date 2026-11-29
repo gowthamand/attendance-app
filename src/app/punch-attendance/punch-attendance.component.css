@@ -1,0 +1,124 @@
+.punch-date-panel {
+  display: grid;
+  gap: 8px;
+  min-width: 180px;
+  padding: 22px;
+  border-radius: 22px;
+  color: #172033;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.punch-date-panel span,
+.punch-times span,
+.punch-status span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.punch-date-panel strong {
+  color: #3f51b5;
+  font-size: 28px;
+}
+
+.punch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr);
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.punch-card mat-card-content,
+.punch-help-card mat-card-content {
+  display: grid;
+  gap: 24px;
+}
+
+.punch-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #f1f5f9;
+}
+
+.punch-status mat-icon {
+  width: 44px;
+  height: 44px;
+  color: #64748b;
+  font-size: 44px;
+}
+
+.punch-status strong {
+  display: block;
+  margin-top: 4px;
+  color: #172033;
+  font-size: 28px;
+}
+
+.punch-status.active {
+  background: #fef3c7;
+}
+
+.punch-status.active mat-icon,
+.punch-status.active strong {
+  color: #d97706;
+}
+
+.punch-status.completed {
+  background: #dcfce7;
+}
+
+.punch-status.completed mat-icon,
+.punch-status.completed strong {
+  color: #16a34a;
+}
+
+.punch-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.punch-times div {
+  padding: 18px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+.punch-times strong {
+  display: block;
+  margin-top: 8px;
+  color: #172033;
+  font-size: 24px;
+}
+
+.punch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.instruction-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #475569;
+  font-weight: 700;
+}
+
+.instruction-row mat-icon {
+  color: #3f51b5;
+}
+
+@media (max-width: 900px) {
+  .punch-grid,
+  .punch-times {
+    grid-template-columns: 1fr;
+  }
+}
