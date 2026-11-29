@@ -30,29 +30,29 @@
       </div>
     </div>
     <mat-divider></mat-divider>
-    <mat-nav-list>
+    <mat-nav-list class="sidebar-nav">
       <h3 matSubheader>Workspace</h3>
-      <button mat-list-item class="menu-item" type="button" *ngFor="let item of mainMenuItems" [activated]="activeSection === item.id" (click)="navigate(item, sidenav)">
-        <mat-icon matListItemIcon class="menu-icon">{{ item.icon }}</mat-icon>
-        <span matListItemTitle class="menu-label">{{ item.label }}</span>
+      <button class="menu-item" [class.menu-item-active]="activeSection === item.id" type="button" *ngFor="let item of mainMenuItems" (click)="navigate(item, sidenav)">
+        <mat-icon class="menu-icon">{{ item.icon }}</mat-icon>
+        <span class="menu-label">{{ item.label }}</span>
       </button>
-      <button mat-list-item class="menu-item menu-group-trigger" [class.menu-group-active]="isPayrollMenuActive" [attr.aria-expanded]="payrollMenuOpen" type="button" (click)="togglePayrollMenu()">
-        <mat-icon matListItemIcon class="menu-icon">payments</mat-icon>
-        <span matListItemTitle class="menu-label">Payroll</span>
+      <button class="menu-item menu-group-trigger" [class.menu-item-active]="isPayrollMenuActive" [attr.aria-expanded]="payrollMenuOpen" type="button" (click)="togglePayrollMenu()">
+        <mat-icon class="menu-icon">payments</mat-icon>
+        <span class="menu-label">Payroll</span>
         <mat-icon class="submenu-chevron" aria-hidden="true">{{ payrollMenuOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}</mat-icon>
       </button>
       <div class="submenu" *ngIf="payrollMenuOpen">
-        <button mat-list-item class="menu-item submenu-item" type="button" *ngFor="let item of payrollMenuItems" [activated]="activeSection === item.id" (click)="navigate(item, sidenav)">
-          <mat-icon matListItemIcon class="menu-icon">{{ item.icon }}</mat-icon>
-          <span matListItemTitle class="menu-label">{{ item.label }}</span>
+        <button class="menu-item submenu-item" [class.menu-item-active]="activeSection === item.id" type="button" *ngFor="let item of payrollMenuItems" (click)="navigate(item, sidenav)">
+          <mat-icon class="menu-icon">{{ item.icon }}</mat-icon>
+          <span class="menu-label">{{ item.label }}</span>
         </button>
       </div>
       <ng-container *ngIf="isAdmin">
         <mat-divider></mat-divider>
         <h3 matSubheader>Administration</h3>
-        <button mat-list-item class="menu-item" type="button" *ngFor="let item of adminMenuItems" [activated]="activeSection === item.id" (click)="navigate(item, sidenav)">
-          <mat-icon matListItemIcon class="menu-icon">{{ item.icon }}</mat-icon>
-          <span matListItemTitle class="menu-label">{{ item.label }}</span>
+        <button class="menu-item" [class.menu-item-active]="activeSection === item.id" type="button" *ngFor="let item of adminMenuItems" (click)="navigate(item, sidenav)">
+          <mat-icon class="menu-icon">{{ item.icon }}</mat-icon>
+          <span class="menu-label">{{ item.label }}</span>
         </button>
       </ng-container>
     </mat-nav-list>
