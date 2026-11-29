@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  backendEndpoint: 'http://localhost:3000/api/v1'
+  backendEndpoint: 'https://attendance-api-delta-nine.vercel.app'
 };
