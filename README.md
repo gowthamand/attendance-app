@@ -90,7 +90,17 @@ vercel.json                                 Vercel frontend deployment config
 
 ## Screenshots
 
-Add screenshots under `screenshots/` after deployment.
+### Login
+
+![Login screen](screenshots/login.png)
+
+### Dashboard Summary
+
+![Dashboard summary](screenshots/dashboard-summary.png)
+
+### Employees
+
+![Employees list](screenshots/employees.png)
 
 ## Star and Fork
 
