@@ -1,13 +1,9 @@
 {
   "version": 2,
-  "installCommand": "cd frontend && npm ci --registry=https://registry.npmjs.org/ --prefer-online --no-audit --no-fund",
-  "buildCommand": "cd frontend && npm run build",
-  "outputDirectory": "frontend/dist/attendance-ui/browser",
+  "installCommand": "npm ci --registry=https://registry.npmjs.org/ --prefer-online --no-audit --no-fund",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/attendance-ui/browser",
   "rewrites": [
-    {
-      "source": "/api/v1/:path*",
-      "destination": "/api/proxy?path=:path*"
-    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
