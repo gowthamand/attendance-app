@@ -99,7 +99,7 @@
 
 
 .menu-group-trigger {
-  position: relative;
+  align-items: center;
 }
 
 .menu-group-trigger.menu-group-active {
@@ -107,22 +107,26 @@
 }
 
 .submenu-chevron {
-  position: absolute;
-  right: 16px;
-  width: 20px;
-  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
   color: rgba(0, 0, 0, 0.54);
-  font-size: 20px;
+  font-size: 22px;
+  line-height: 24px;
 }
 
 .submenu {
   display: grid;
   gap: 2px;
-  margin: 0 8px 6px 36px;
+  margin: 2px 8px 8px 44px;
 }
 
 .submenu-item {
   width: calc(100% - 8px);
+  min-height: 40px;
   margin: 0;
 }
 

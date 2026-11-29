@@ -34,7 +34,7 @@ export class DashboardComponent implements OnInit {
   isMobile = window.innerWidth <= 900;
   activeSection = 'summary';
   breadcrumbs: BreadcrumbItem[] = [];
-  payrollMenuOpen = true;
+  payrollMenuOpen = false;
 
   readonly mainMenuItems: MenuItem[] = [
     { id: 'summary', label: 'Dashboard', icon: 'dashboard', route: '/dashboard/summary' },

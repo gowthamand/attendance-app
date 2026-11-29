@@ -39,7 +39,7 @@
       <button mat-list-item class="menu-item menu-group-trigger" [class.menu-group-active]="isPayrollMenuActive" type="button" (click)="togglePayrollMenu()">
         <mat-icon matListItemIcon class="menu-icon">payments</mat-icon>
         <span matListItemTitle class="menu-label">Payroll</span>
-        <mat-icon class="submenu-chevron">{{ payrollMenuOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
+        <mat-icon matListItemMeta class="submenu-chevron">{{ payrollMenuOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
       </button>
       <div class="submenu" *ngIf="payrollMenuOpen">
         <button mat-list-item class="menu-item submenu-item" type="button" *ngFor="let item of payrollMenuItems" [activated]="activeSection === item.id" (click)="navigate(item, sidenav)">
