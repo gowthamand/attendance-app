@@ -97,6 +97,41 @@
   color: rgba(0, 0, 0, 0.54);
 }
 
+
+.menu-group-trigger {
+  position: relative;
+}
+
+.menu-group-trigger.menu-group-active {
+  background: rgba(63, 81, 181, 0.12);
+}
+
+.submenu-chevron {
+  position: absolute;
+  right: 16px;
+  width: 20px;
+  height: 20px;
+  color: rgba(0, 0, 0, 0.54);
+  font-size: 20px;
+}
+
+.submenu {
+  display: grid;
+  gap: 2px;
+  margin: 0 8px 6px 36px;
+}
+
+.submenu-item {
+  width: calc(100% - 8px);
+  margin: 0;
+}
+
+.submenu-item .menu-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
 .menu-item.mdc-list-item--activated {
   background: rgba(63, 81, 181, 0.12);
 }

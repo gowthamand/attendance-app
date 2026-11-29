@@ -17,6 +17,7 @@ export const routes: Routes = [
       { path: 'employee-attendance', redirectTo: 'employees' },
       { path: 'attendance-records', loadChildren: () => import('./attendance-records/attendance-records.module').then(module => module.AttendanceRecordsModule) },
       { path: 'leave-requests', loadChildren: () => import('./leave-requests/leave-requests.module').then(module => module.LeaveRequestsModule) },
+      { path: 'payroll/payslip', loadChildren: () => import('./payroll/payslip.module').then(module => module.PayslipModule) },
       { path: 'users', canActivate: [adminGuard], loadChildren: () => import('./users/users.module').then(module => module.UsersModule) },
       { path: 'roles', canActivate: [adminGuard], loadChildren: () => import('./roles/roles.module').then(module => module.RolesModule) },
       { path: 'permissions', canActivate: [adminGuard], loadChildren: () => import('./permissions/permissions.module').then(module => module.PermissionsModule) }

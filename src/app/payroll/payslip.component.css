@@ -1,0 +1,40 @@
+.payroll-icon-panel {
+  display: grid;
+  place-items: center;
+  min-width: 120px;
+  min-height: 120px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.payroll-icon-panel mat-icon {
+  width: 72px;
+  height: 72px;
+  color: #ffffff;
+  font-size: 72px;
+}
+
+.payroll-summary-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.gross-pay strong {
+  color: #2563eb;
+}
+
+.deductions strong {
+  color: #dc2626;
+}
+
+.net-pay strong {
+  color: #16a34a;
+}
+
+.paid-count strong {
+  color: #7c3aed;
+}
+
+.status-pending {
+  color: #92400e;
+  background: #fef3c7;
+}

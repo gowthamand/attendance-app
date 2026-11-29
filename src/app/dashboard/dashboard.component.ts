@@ -34,12 +34,17 @@ export class DashboardComponent implements OnInit {
   isMobile = window.innerWidth <= 900;
   activeSection = 'summary';
   breadcrumbs: BreadcrumbItem[] = [];
+  payrollMenuOpen = true;
 
   readonly mainMenuItems: MenuItem[] = [
     { id: 'summary', label: 'Dashboard', icon: 'dashboard', route: '/dashboard/summary' },
     { id: 'attendance', label: 'Attendance', icon: 'edit_calendar', route: '/dashboard/attendance' },
     { id: 'attendance-records', label: 'Attendance Records', icon: 'fact_check', route: '/dashboard/attendance-records' },
     { id: 'leave-requests', label: 'Leave Requests', icon: 'event_busy', route: '/dashboard/leave-requests' }
+  ];
+
+  readonly payrollMenuItems: MenuItem[] = [
+    { id: 'payslip', label: 'Payslip', icon: 'receipt_long', route: '/dashboard/payroll/payslip' }
   ];
 
   readonly adminMenuItems: MenuItem[] = [
@@ -60,6 +65,10 @@ export class DashboardComponent implements OnInit {
 
   get isAdmin(): boolean {
     return this.auth.isAdmin;
+  }
+
+  get isPayrollMenuActive(): boolean {
+    return this.payrollMenuItems.some(item => this.activeSection === item.id);
   }
 
   ngOnInit(): void {
@@ -85,6 +94,10 @@ export class DashboardComponent implements OnInit {
     });
   }
 
+  togglePayrollMenu(): void {
+    this.payrollMenuOpen = !this.payrollMenuOpen;
+  }
+
   navigateToBreadcrumb(route?: string): void {
     if (route) {
       this.router.navigateByUrl(route);
@@ -97,13 +110,22 @@ export class DashboardComponent implements OnInit {
 
   private syncRouteState(): void {
     const path = this.router.url.split('?')[0].split('#')[0];
-    const activeItem = [...this.mainMenuItems, ...this.adminMenuItems].find(item => path === item.route || path.startsWith(`${item.route}/`));
+    const menuItems = [...this.mainMenuItems, ...this.payrollMenuItems, ...this.adminMenuItems];
+    const activeItem = menuItems.find(item => path === item.route || path.startsWith(`${item.route}/`));
+    if (path.startsWith('/dashboard/payroll')) {
+      this.payrollMenuOpen = true;
+    }
     this.activeSection = activeItem?.id ?? 'summary';
     this.breadcrumbs = this.buildBreadcrumbs(path, activeItem);
   }
 
   private buildBreadcrumbs(path: string, activeItem?: MenuItem): BreadcrumbItem[] {
     const breadcrumbs: BreadcrumbItem[] = [{ label: 'Home', route: '/dashboard/summary' }];
+    if (activeItem && this.payrollMenuItems.some(item => item.id === activeItem.id)) {
+      breadcrumbs.push({ label: 'Payroll' });
+      breadcrumbs.push({ label: activeItem.label, route: activeItem.route });
+      return breadcrumbs;
+    }
     const feature = activeItem ?? this.fallbackMenuItem(path);
     breadcrumbs.push({ label: feature.label, route: feature.route });
 
